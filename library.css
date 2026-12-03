@@ -49,3 +49,5 @@ footer {display:flex; align-items:center; justify-content:space-between; flex-wr
   .little-star {transition:transform 180ms ease-out}
   .repo-star:is(:hover,:focus-visible) .little-star {transform:rotate(18deg) scale(1.18)}
 }
+
+.mast p small {margin:4px 0 0;color:var(--ink-soft);font-weight:500;letter-spacing:normal}
