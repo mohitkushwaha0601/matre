@@ -1,22 +1,34 @@
 html:root[data-theme],html:root {
-  --paper:#f7f4ea; --ink:#193b33; --surface:#fffdf6; --surface-2:#e7eadc;
-  --ink-soft:#485d52; --rule:#bcc5b8; --rule-strong:#859487;
-  --accent:#a5462c; --blue:#236457; --red:#a5462c;
+  --paper:#f3f6fb; --ink:#192d49; --surface:#fcfdff; --surface-2:#e4ecf8;
+  --ink-soft:#465d78; --rule:#b8c7da; --rule-strong:#798faa;
+  --accent:#315f9a; --blue:#245b9e; --red:#315f9a;
   --hero-bg:var(--paper); --hero-ink:var(--ink); --hero-dim:var(--ink-soft);
   color-scheme:light;
 }
 html:root[data-theme="dark"] {
-  --paper:#16231f; --ink:#ebe9da; --surface:#1e3029; --surface-2:#293d33;
-  --ink-soft:#bfccbf; --rule:#47594d; --rule-strong:#798e80;
-  --accent:#f2a388; --blue:#99d2ba; --red:#f2a388; --gold:#e0bc7b;
+  --paper:#101b2c; --ink:#e4ecfa; --surface:#17273d; --surface-2:#203450;
+  --ink-soft:#b2c3db; --rule:#394d69; --rule-strong:#7188a7;
+  --accent:#99c0ff; --blue:#a7ccff; --red:#99c0ff; --gold:#e0bc7b;
   color-scheme:dark;
 }
 .matre-tools {display:flex;align-items:center;justify-content:space-between;gap:1rem;
   padding:6px 0;color:var(--ink);background:var(--paper);font:14px/1.4 system-ui,sans-serif}
 .matre-tools a {color:inherit;font:600 24px Georgia,serif;text-decoration:none}
-#matre-theme {margin-left:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);
-  border-radius:2em;padding:8px 14px;min-height:40px;font:inherit;cursor:pointer}
-#matre-theme[aria-pressed="true"] {background:var(--ink);color:var(--paper)}
+/* Only the small disc is painted; the surrounding space is also tappable. */
+.matre-tools:has(> button:only-child) {padding:0}
+#matre-theme {
+  position:fixed; bottom:max(8px,env(safe-area-inset-bottom)); left:max(8px,env(safe-area-inset-left));
+  z-index:2147483647; display:grid; place-items:center; width:44px; height:44px;
+  background:transparent; border:0; padding:0; border-radius:50%; cursor:pointer;
+  color:var(--ink); font-size:0;
+}
+#matre-theme[hidden] {display:none}
+#matre-theme::before {
+  content:""; width:14px; height:14px; border:1px solid var(--ink); border-radius:50%;
+  background:linear-gradient(90deg,var(--ink) 50%,var(--surface) 50%);
+  box-shadow:0 0 0 6px var(--surface),0 0 0 7px var(--rule-strong);
+}
+#matre-theme:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
 .matre-reader .matre-tools {padding-inline:max(1.25rem,calc((100% - 1132px)/2))}
 body.matre-reader {background:var(--paper);color:var(--ink)}
 .matre-reader .hero {background:var(--paper);color:var(--ink);border-block:3px double var(--rule-strong);box-shadow:none}
