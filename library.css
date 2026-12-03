@@ -36,3 +36,16 @@ footer{margin-top:36px;border-top:3px double;padding-top:12px}
 /* Keep the search field in place when filtering shortens the document. */
 html { scrollbar-gutter: stable; }
 #library { min-height: 100vh; min-height: 100lvh; }
+
+footer {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 18px}
+.repo-star {
+  display:inline-flex; align-items:center; gap:8px; margin-left:auto;
+  min-height:44px; padding:6px 14px; border:1px dashed var(--rule-strong);
+  border-radius:4px; background:var(--surface); font:italic 1rem Georgia,serif;
+}
+.little-star {color:#96620a; display:inline-block}
+[data-theme="dark"] .little-star {color:#ffce70}
+@media (prefers-reduced-motion:no-preference) {
+  .little-star {transition:transform 180ms ease-out}
+  .repo-star:is(:hover,:focus-visible) .little-star {transform:rotate(18deg) scale(1.18)}
+}
