@@ -60,13 +60,26 @@ html:root[data-theme] {
 }
 
 @media screen {
+  html:has(body.matre-reader) {
+    --reader-bar-height:44px;
+    --reader-bar-clearance:calc(var(--reader-bar-height) + 12px);
+    scroll-padding-top:var(--reader-bar-clearance);
+  }
   .matre-reader .matre-tools {
     position:sticky;
+    box-sizing:border-box;
+    height:var(--reader-bar-height);
     top:0;
     z-index:1000;
     border-bottom:1px solid var(--rule);
   }
-  html:has(body.matre-reader) {scroll-padding-top:3.5rem}
+  .matre-reader :is(.snav,.controls,nav.sticky) {top:var(--reader-bar-height)}
+}
+@media screen and (min-width:1000px) {
+  .matre-reader .toc-mobile {
+    top:var(--reader-bar-clearance);
+    max-height:calc(100dvh - var(--reader-bar-clearance) - 12px);
+  }
 }
 
 .repo-star {
