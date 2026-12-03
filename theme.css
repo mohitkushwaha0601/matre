@@ -1,0 +1,42 @@
+html:root[data-theme],html:root {
+  --paper:#f7f4ea; --ink:#193b33; --surface:#fffdf6; --surface-2:#e7eadc;
+  --ink-soft:#485d52; --rule:#bcc5b8; --rule-strong:#859487;
+  --accent:#a5462c; --blue:#236457; --red:#a5462c;
+  --hero-bg:var(--paper); --hero-ink:var(--ink); --hero-dim:var(--ink-soft);
+  color-scheme:light;
+}
+html:root[data-theme="dark"] {
+  --paper:#16231f; --ink:#ebe9da; --surface:#1e3029; --surface-2:#293d33;
+  --ink-soft:#bfccbf; --rule:#47594d; --rule-strong:#798e80;
+  --accent:#f2a388; --blue:#99d2ba; --red:#f2a388; --gold:#e0bc7b;
+  color-scheme:dark;
+}
+.matre-tools {display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:6px 0;color:var(--ink);background:var(--paper);font:14px/1.4 system-ui,sans-serif}
+.matre-tools a {color:inherit;font:600 24px Georgia,serif;text-decoration:none}
+#matre-theme {margin-left:auto;background:var(--surface);color:var(--ink);border:1px solid var(--rule-strong);
+  border-radius:2em;padding:8px 14px;min-height:40px;font:inherit;cursor:pointer}
+#matre-theme[aria-pressed="true"] {background:var(--ink);color:var(--paper)}
+.matre-reader .matre-tools {padding-inline:max(1.25rem,calc((100% - 1132px)/2))}
+body.matre-reader {background:var(--paper);color:var(--ink)}
+.matre-reader .hero {background:var(--paper);color:var(--ink);border-block:3px double var(--rule-strong);box-shadow:none}
+.matre-reader .hero .flagstrip {display:none}
+.matre-reader .hero h1,.matre-reader h1 {font:500 clamp(2.2rem,5vw,4.25rem)/1.06 Georgia,serif;
+  letter-spacing:-.035em;color:var(--ink);border:0;margin:1rem 0;padding:0}
+.matre-reader .hero :is(.hero-sub,.stamp,.kicker) {color:var(--ink-soft)}
+.matre-reader :is(main,article,section) h2 {font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em}
+.matre-reader .sec-rule {background:var(--rule-strong)}
+html[data-theme] .mast em,html[data-theme] nav span {color:var(--accent)}
+html[data-theme] #revision {background:var(--surface-2)}
+html[data-theme] #filters :is(input,select),html[data-theme] #reset {background:var(--surface);color:var(--ink)}
+html[data-theme] .description {color:var(--ink-soft)}
+@media print {.matre-tools {display:none}}
+.matre-reader .home-btn {display:none}
+html:root[data-theme] {
+  --bg:var(--paper); --card:var(--surface); --line:var(--rule);
+  --mut:var(--ink-soft); --ink-m:var(--ink-soft); --sand-l:var(--paper);
+  --sand:var(--surface-2); --white:var(--surface);
+}
+.matre-reader .masthead {background:var(--paper);color:var(--ink);border-block:3px double var(--rule)}
+.matre-reader .masthead :is(p,h1,em),.matre-reader .hero p {color:var(--ink-soft)}
+.matre-reader .hero .pill {border-color:var(--rule);color:var(--ink)}
