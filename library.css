@@ -50,4 +50,10 @@ footer {display:flex; align-items:center; justify-content:space-between; flex-wr
   .repo-star:is(:hover,:focus-visible) .little-star {transform:rotate(18deg) scale(1.18)}
 }
 
-.mast p small {margin:4px 0 0;color:var(--ink-soft);font-weight:500;letter-spacing:normal}
+.practice nav {border-bottom:0}
+.practice-intro {padding:clamp(18px,4vw,42px) 0}
+.practice-intro h1 {font-size:clamp(3rem,9vw,7rem)}
+.practice-intro p {max-width:55ch;color:var(--ink-soft);margin:12px 0 0}
+.practice main {margin-top:30px}
+.practice li {border-top:0;border-bottom:1px solid var(--rule)}
+.practice .skip {background:var(--surface)}
