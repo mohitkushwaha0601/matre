@@ -52,3 +52,9 @@ html:root[data-theme] {
 .matre-reader .masthead {background:var(--paper);color:var(--ink);border-block:3px double var(--rule)}
 .matre-reader .masthead :is(p,h1,em),.matre-reader .hero p {color:var(--ink-soft)}
 .matre-reader .hero .pill {border-color:var(--rule);color:var(--ink)}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-in-out;
+}

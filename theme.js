@@ -17,9 +17,14 @@
   document.addEventListener('DOMContentLoaded', () => {
     apply();
     document.querySelector('#matre-theme').addEventListener('click', () => {
-      preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      const current = preference || document.documentElement.dataset.theme;
+      preference = current === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('matre-theme', preference); } catch {}
-      apply();
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.startViewTransition(apply);
+      } else {
+        apply();
+      }
     });
   });
 })();
