@@ -53,3 +53,12 @@ window.addEventListener('scroll', updateMasthead, { passive: true });
 window.addEventListener('resize', updateMasthead);
 window.addEventListener('pageshow', updateMasthead);
 updateMasthead();
+
+const revision = document.querySelector('#revision');
+
+function openLinkedRevision() {
+  if (location.hash === '#revision') revision.open = true;
+}
+
+window.addEventListener('hashchange', openLinkedRevision);
+openLinkedRevision();
