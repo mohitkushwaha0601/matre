@@ -41,3 +41,15 @@ reset.addEventListener('click', () => {
   search.focus();
 });
 window.addEventListener('pageshow', filterLibrary);
+
+const masthead = document.querySelector('.mast');
+const compactMast = document.querySelector('.compact-mast');
+
+function updateMasthead() {
+  compactMast.inert = masthead.getBoundingClientRect().bottom > 44;
+}
+
+window.addEventListener('scroll', updateMasthead, { passive: true });
+window.addEventListener('resize', updateMasthead);
+window.addEventListener('pageshow', updateMasthead);
+updateMasthead();
