@@ -59,6 +59,10 @@ footer {display:flex; align-items:center; justify-content:space-between; flex-wr
 .practice .skip {background:var(--surface)}
 
 .compact-mast {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
   position:fixed;
   inset:0 0 auto;
   z-index:1000;
@@ -70,6 +74,7 @@ footer {display:flex; align-items:center; justify-content:space-between; flex-wr
   pointer-events:none;
 }
 .compact-mast a {display:inline-flex;align-items:center;min-height:44px;font:600 24px Georgia,serif}
+.compact-mast em {color:var(--accent);font-family:Georgia,serif;text-align:right}
 .compact-mast:not([inert]) {opacity:1;transform:none;pointer-events:auto}
 .library-home :is(#topic,#library,#revision) {scroll-margin-top:56px}
 .library-home .skip:focus {z-index:1001;background:var(--surface)}
