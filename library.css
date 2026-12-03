@@ -32,3 +32,7 @@ strong{display:block;font-size:1.3rem;font-weight:500}
 .description{display:block;color:#45574e;font-size:.92rem;margin-top:4px}
 footer{margin-top:36px;border-top:3px double;padding-top:12px}
 @media(max-width:640px){body{padding-top:16px}.mast{align-items:center}.mast p{max-width:10rem}nav{gap:0 14px;justify-content:flex-start}nav a{font-size:.92rem}.sheets,ul,#filters{grid-template-columns:1fr}.sheets a{padding:10px 0}.sheets small{display:inline-block;margin-right:10px}label[for=subject],#topic{grid-area:auto}label[for=subject]{margin-top:6px}.heading{flex-wrap:wrap}}
+
+/* Keep the search field in place when filtering shortens the document. */
+html { scrollbar-gutter: stable; }
+#library { min-height: 100vh; min-height: 100lvh; }
