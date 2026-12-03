@@ -68,3 +68,22 @@ html:root[data-theme] {
   }
   html:has(body.matre-reader) {scroll-padding-top:3.5rem}
 }
+
+.repo-star {
+  display:inline-flex; align-items:center; gap:8px; margin-left:auto;
+  box-sizing:border-box; color:var(--ink); text-decoration:none; min-height:44px; padding:6px 14px; border:1px dashed var(--rule-strong);
+  border-radius:4px; background:var(--surface); font:italic 1rem Georgia,serif;
+}
+.little-star {color:#96620a; display:inline-block}
+[data-theme="dark"] .little-star {color:#ffce70}
+@media (prefers-reduced-motion:no-preference) {
+  .little-star {transition:transform 180ms ease-out}
+  .repo-star:is(:hover,:focus-visible) .little-star {transform:rotate(18deg) scale(1.18)}
+}
+
+.repo-star-mark {width:16px;height:16px;flex:none;background:currentColor;mask:url("github-mark.svg") center / contain no-repeat}
+.reader-repo-footer {
+  display:flex;max-width:1180px;margin:0 auto;padding:12px 20px 24px;
+}
+.repo-star:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+@media print {.repo-star,.reader-repo-footer {display:none}}

@@ -49,18 +49,6 @@ html { scrollbar-gutter: stable; }
 #library { min-height: 100vh; min-height: 100lvh; }
 
 footer {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 18px}
-.repo-star {
-  display:inline-flex; align-items:center; gap:8px; margin-left:auto;
-  min-height:44px; padding:6px 14px; border:1px dashed var(--rule-strong);
-  border-radius:4px; background:var(--surface); font:italic 1rem Georgia,serif;
-}
-.little-star {color:#96620a; display:inline-block}
-[data-theme="dark"] .little-star {color:#ffce70}
-@media (prefers-reduced-motion:no-preference) {
-  .little-star {transition:transform 180ms ease-out}
-  .repo-star:is(:hover,:focus-visible) .little-star {transform:rotate(18deg) scale(1.18)}
-}
-
 .practice nav {border-bottom:0}
 .practice-intro {padding:clamp(18px,4vw,42px) 0}
 .practice-intro h1 {font-size:clamp(3rem,9vw,7rem)}
