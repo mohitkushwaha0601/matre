@@ -82,3 +82,4 @@ footer {display:flex; align-items:center; justify-content:space-between; flex-wr
   .compact-mast {transition:opacity 140ms ease-out,transform 140ms ease-out}
 }
 @media print {.compact-mast {display:none}}
+.library-home #conflict-studies {scroll-margin-top:56px}
