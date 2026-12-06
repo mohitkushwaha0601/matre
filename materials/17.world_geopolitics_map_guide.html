@@ -478,9 +478,21 @@
         
         .country-card {
             cursor: pointer;
-            transition: transform .18s ease, border-color .18s ease
+            transition: transform .18s ease, border-color .18s ease;
+            display: block;
+            font: inherit;
+            text-align: start;
+            color: inherit;
         }
-        
+
+        .country-card > span {
+            display: block;
+        }
+
+        .country-card-tags {
+            margin-top: 7px;
+        }
+
         .country-card:hover {
             transform: translateY(-2px);
             border-color: #46617b
@@ -1657,6 +1669,13 @@
             return (v === undefined || v === null || v === '') ? fallback : v;
         }
 
+        function textElement(tag, value, className) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            element.textContent = value;
+            return element;
+        }
+
         function fmtNum(v) {
             if (v === undefined || v === null || isNaN(v)) return '—';
             return Number(v).toLocaleString();
@@ -1775,7 +1794,7 @@
 
         function bindCountryFeature(feature, layer) {
             const c = getCountryForFeature(feature);
-            layer.bindTooltip(countryLabel(feature), {
+            layer.bindTooltip(textElement('span', countryLabel(feature)), {
                 sticky: true,
                 opacity: .95
             });
@@ -1898,16 +1917,31 @@
             }).sort((a, b) => (a.name?.common || '').localeCompare(b.name?.common || ''));
             document.getElementById('countryCount').textContent = `${list.length} shown`;
             const grid = document.getElementById('countryGrid');
-            grid.innerHTML = list.slice(0, 120).map(c => {
-                        const income = worldBank[c.cca3]?.income || '';
-                        return `<div class="card country-card" onclick="showCountryByCode('${c.cca3}')"><div class="country-name">${c.name.common}</div><div class="country-meta">${continentOf(c)} • ${safe(c.subregion,'—')}</div><div style="margin-top:7px"><span class="pill">${safe(c.capital?.[0],'Capital n/a')}</span>${income?`<span class="pill">${income}</span>`:''}</div></div>`;
-  }).join('');
+            const cards = list.slice(0, 120).map(c => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'card country-card';
+                card.addEventListener('click', () => showCountry(c));
+
+                const tags = document.createElement('span');
+                tags.className = 'country-card-tags';
+                tags.append(textElement('span', safe(c.capital?.[0], 'Capital n/a'), 'pill'));
+                const income = worldBank[c.cca3]?.income;
+                if (income) tags.append(textElement('span', income, 'pill'));
+
+                card.append(
+                    textElement('span', safe(c.name?.common, 'Country'), 'country-name'),
+                    textElement('span', `${continentOf(c)} • ${safe(c.subregion)}`, 'country-meta'),
+                    tags
+                );
+                return card;
+            });
+            grid.replaceChildren(...cards);
   if(list.length>120) document.getElementById('countryStatus').textContent=`Showing first 120 of ${list.length}. Narrow the search/filter to explore more.`;
 }
 ['countrySearch','continentFilter','incomeFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderCountryGrid));
 document.getElementById('clearFilters').addEventListener('click',()=>{document.getElementById('countrySearch').value='';document.getElementById('continentFilter').value='';document.getElementById('incomeFilter').value='';renderCountryGrid();});
 
-function showCountryByCode(code){const c=allCountries.find(x=>x.cca3===code); if(c) showCountry(c);}
 function showCountry(c){
   document.getElementById('countryDetail').classList.add('show');
   document.getElementById('detailRegion').textContent=`${continentOf(c)} • ${safe(c.subregion)} • ${c.landlocked ? 'Landlocked':'Has coast'}${c.unMember?' • UN member':''}`;
@@ -1916,10 +1950,23 @@ function showCountry(c){
   const langNames=c.languages?Object.values(c.languages).slice(0,4).join(', '):'—';
   const g=worldBank[c.cca3]||{};
   const pop = g.population ?? c.population ?? 0;
-  document.getElementById('detailTags').innerHTML=`<span class="pill">Capital: ${safe(c.capital?.[0])}</span><span class="pill">Currency: ${safe(currencyNames)}</span><span class="pill">Languages: ${safe(langNames)}</span>`;
-  document.getElementById('detailMetrics').innerHTML=[
-    ['Population',fmtNum(pop)],['Area',safe(c.area)?fmtNum(c.area)+' km²':'—'],['GDP 2025',fmtUSD(g.gdp)],['Neighbors',fmtNum(c.borders?.length||0)]
-  ].map(x=>`<div class="metric"><div class="v">${x[1]}</div><div class="k">${x[0]}</div></div>`).join('');
+  document.getElementById('detailTags').replaceChildren(
+    textElement('span', `Capital: ${safe(c.capital?.[0])}`, 'pill'),
+    textElement('span', `Currency: ${safe(currencyNames)}`, 'pill'),
+    textElement('span', `Languages: ${safe(langNames)}`, 'pill')
+  );
+  const metrics = [
+    ['Population', fmtNum(pop)],
+    ['Area', c.area == null ? '—' : fmtNum(c.area) + ' km²'],
+    ['GDP 2025', fmtUSD(g.gdp)],
+    ['Neighbors', fmtNum(c.borders?.length || 0)]
+  ];
+  document.getElementById('detailMetrics').replaceChildren(...metrics.map(([label, value]) => {
+    const metric = document.createElement('div');
+    metric.className = 'metric';
+    metric.append(textElement('div', value, 'v'), textElement('div', label, 'k'));
+    return metric;
+  }));
   const lens={
     'India':'Positioned between the Arabian Sea and Bay of Bengal, with the Himalayas to the north and access toward the Gulf, Southeast Asia and the Indian Ocean.',
     'China':'Large continental depth plus Pacific frontage; key interfaces include the Himalayas, Central Asia, Southeast Asia and the Western Pacific.',
@@ -1950,11 +1997,10 @@ function showCountry(c){
     if(miniMap) miniMap.remove();
     miniMap=L.map('countryMiniMap',{zoomControl:false,attributionControl:false}).setView(c.latlng,4);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(miniMap);
-    L.circleMarker(c.latlng,{radius:8,color:'#f2b84b',fillColor:'#f2b84b',fillOpacity:.85}).addTo(miniMap).bindTooltip(c.name.common).openTooltip();
+    L.circleMarker(c.latlng,{radius:8,color:'#f2b84b',fillColor:'#f2b84b',fillOpacity:.85}).addTo(miniMap).bindTooltip(textElement('span', safe(c.name?.common, 'Country'))).openTooltip();
   }
   document.getElementById('countryDetail').scrollIntoView({behavior:'smooth',block:'start'});
 }
-window.showCountryByCode=showCountryByCode; window.showCountry=showCountry;
 
 function renderContinents(){
   const cards=document.getElementById('continentCards');
