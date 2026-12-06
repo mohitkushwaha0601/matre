@@ -26,20 +26,26 @@ function filterLibrary() {
   }
   reset.hidden = !query && !subject.value;
   statusLine.textContent = reset.hidden ? '' : count ?
-    count + (count === 1 ? ' handbook found' : ' handbooks found') :
-    'No handbooks match. Try a broader term or browse all topics.';
+    count + (count === 1 ? ' study found' : ' studies found') :
+    'No studies match. Try a broader term or browse all topics.';
 }
 
 document.querySelector('#filters').hidden = false;
 document.querySelector('#find').href = '#topic';
 search.addEventListener('input', filterLibrary);
 subject.addEventListener('change', filterLibrary);
-reset.addEventListener('click', () => {
+function clearFilters() {
   search.value = '';
   subject.value = '';
   filterLibrary();
+}
+
+reset.addEventListener('click', () => {
+  clearFilters();
   search.focus();
 });
+
+document.querySelector('a[href="#conflict-studies"]')?.addEventListener('click', clearFilters);
 window.addEventListener('pageshow', filterLibrary);
 
 const masthead = document.querySelector('.mast');
