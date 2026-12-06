@@ -242,8 +242,11 @@ footer a{color:var(--blue)}
   body{font-size:10.5pt;background:#fff;color:#000}
 }
 </style>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../theme.css">
 </head>
-<body>
+<body class="matre-reader">
+<div class="matre-tools"><a href="../index.html" aria-label="Matre study library">Matre.</a><button type="button" id="matre-theme" aria-pressed="false" hidden>Dark mode</button></div>
 
 <a class="home-btn" href="../index.html" aria-label="Back to Handbooks homepage" title="Back to Handbooks homepage">
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
@@ -320,7 +323,7 @@ footer a{color:var(--blue)}
       <thead><tr><th>Item</th><th>Detail</th></tr></thead>
       <tbody>
         <tr><td>Supreme Commander</td><td>The President of India (Article 53); command is exercised through the Government and the Ministry of Defence</td></tr>
-        <tr><td>Chief of the Army Staff</td><td>Gen Upendra Dwivedi since 30 June 2024 <span class="tag verify">Re-verify</span></td></tr>
+        <tr><td>Chief of the Army Staff</td><td>General Dhiraj Seth, <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2279326">in office since 30 June 2026</a></td></tr>
         <tr><td>Headquarters</td><td>Army HQ, New Delhi (South Block / Sena Bhawan)</td></tr>
         <tr><td>Governing law</td><td>Army Act, 1950 and Army Rules, 1954</td></tr>
         <tr><td>Active strength</td><td>Roughly 1.1-1.2 million <span class="tag verify">Re-verify</span></td></tr>
@@ -731,10 +734,14 @@ footer a{color:var(--blue)}
 </main>
 </div>
 
-<footer>
-  <p>Compiled from open sources. Study aid only, not an official publication.</p>
-  <p>Source &amp; contributions: <a href="https://github.com/mohitkushwaha0601/matre">github.com/mohitkushwaha0601/matre</a></p>
-</footer>
 
+<div class="reader-repo-footer">
+  <p class="reader-source-note">Drawn from open sources. This is an independent study guide.</p>
+  <a class="reader-contribute" href="https://github.com/mohitkushwaha0601/matre/issues">Suggest a correction</a>
+  <a class="repo-star" href="https://github.com/mohitkushwaha0601/matre">
+    <span class="repo-star-mark" aria-hidden="true"></span>
+    Star Matre on GitHub <span class="little-star" aria-hidden="true">★</span>
+  </a>
+</div>
 </body>
 </html>

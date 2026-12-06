@@ -242,8 +242,11 @@ footer a{color:var(--blue)}
   body{font-size:10.5pt;background:#fff;color:#000}
 }
 </style>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../theme.css">
 </head>
-<body>
+<body class="matre-reader">
+<div class="matre-tools"><a href="../index.html" aria-label="Matre study library">Matre.</a><button type="button" id="matre-theme" aria-pressed="false" hidden>Dark mode</button></div>
 
 <a class="home-btn" href="../index.html" aria-label="Back to Handbooks homepage" title="Back to Handbooks homepage">
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
@@ -544,7 +547,7 @@ footer a{color:var(--blue)}
       <caption>Principal arrangements and issues <span class="tag verify">Re-verify</span></caption>
       <thead><tr><th>Neighbour</th><th>Rivers and instruments</th><th>Issue</th></tr></thead>
       <tbody>
-        <tr><td>Bangladesh</td><td>Ganga Water Treaty (1996, 30 years); about 54 shared rivers; Joint Rivers Commission</td><td>The Ganga treaty is due to expire at the end of 2026, so renewal is a live question. The Teesta agreement drafted in 2011 was not concluded because of West Bengal's objections. Bangladesh has also looked to China for Teesta projects.</td></tr>
+        <tr><td>Bangladesh</td><td>Ganga Water Treaty (1996, 30 years); about 54 shared rivers; Joint Rivers Commission</td><td>The Ganga treaty is due to expire on <strong>12 December 2026</strong>. No renewal had been announced as of 3 December. <a href="https://www.hindustantimes.com/ht-explainers/india-bangladesh-ganga-water-treaty-expiry-renewal-key-terms-101796193365268.html">2 December status report</a>. The Teesta agreement drafted in 2011 was not concluded because of West Bengal's objections. Bangladesh has also looked to China for Teesta projects.</td></tr>
         <tr><td>Nepal</td><td>Kosi (1954, revised 1966), Gandak (1959), Mahakali Treaty (1996)</td><td>Flood control, embankments and the long-delayed Pancheshwar project; Nepal's hydropower exports to India.</td></tr>
         <tr><td>Bhutan</td><td>Chukha, Tala, Mangdechhu and other hydropower projects</td><td>Hydropower exports are a pillar of the relationship. Dams on the Bhutanese side feed Indian grids and affect flows in Assam.</td></tr>
         <tr><td>Afghanistan</td><td>Kabul river basin; Indian-assisted Salma Dam on the Hari Rud</td><td>Pakistan shares the Kabul basin, so Afghan dam plans have a regional angle. <span class="tag verify">Re-verify</span></td></tr>
@@ -754,10 +757,14 @@ footer a{color:var(--blue)}
 </main>
 </div>
 
-<footer>
-  <p>Compiled from open sources. Study aid only, not an official publication.</p>
-  <p>Source &amp; contributions: <a href="https://github.com/mohitkushwaha0601/matre">github.com/mohitkushwaha0601/matre</a></p>
-</footer>
 
+<div class="reader-repo-footer">
+  <p class="reader-source-note">Drawn from open sources. This is an independent study guide.</p>
+  <a class="reader-contribute" href="https://github.com/mohitkushwaha0601/matre/issues">Suggest a correction</a>
+  <a class="repo-star" href="https://github.com/mohitkushwaha0601/matre">
+    <span class="repo-star-mark" aria-hidden="true"></span>
+    Star Matre on GitHub <span class="little-star" aria-hidden="true">★</span>
+  </a>
+</div>
 </body>
 </html>

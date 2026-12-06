@@ -246,8 +246,11 @@ footer a{color:var(--blue)}
   body{font-size:10.5pt;background:#fff;color:#000}
 }
 </style>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../theme.css">
 </head>
-<body>
+<body class="matre-reader">
+<div class="matre-tools"><a href="../index.html" aria-label="Matre study library">Matre.</a><button type="button" id="matre-theme" aria-pressed="false" hidden>Dark mode</button></div>
 
 <a class="home-btn" href="../index.html" aria-label="Back to Handbooks homepage" title="Back to Handbooks homepage">
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
@@ -427,7 +430,7 @@ footer a{color:var(--blue)}
 <section id="youth">
   <h2>Youth Olympic Games</h2><hr class="sec-rule">
   <p>Proposed by IOC President <strong>Jacques Rogge</strong> to bring the Olympic spirit to athletes aged 15-18, the Youth Olympic Games (YOG) began in <strong>Singapore, 2010</strong>, with a Winter edition in Innsbruck in 2012. They combine competition with education and culture programmes, and test new formats such as mixed-nation teams.</p>
-  <p>The 2026 Summer YOG were scheduled for <strong>Dakar, Senegal</strong>, the first Olympic event ever held in Africa <span class="tag verify">Re-verify dates</span>.</p>
+  <p>The 2026 Summer Youth Olympic Games took place in <strong>Dakar, Senegal</strong>, from 31 October to 13 November. This was the first Olympic sporting event held in Africa. <a href="https://newsroom.olympics.com/record/3937/media_id/7911">IOC closing report</a>.</p>
   <div class="note">
     <p><strong>India:</strong> India won 13 medals (3 gold) at Buenos Aires 2018, its best YOG result; shooter Manu Bhaker was among the gold medallists. Jeremy Lalrinnunga (weightlifting) became India's first YOG gold medallist. Many YOG athletes later become senior stars.</p>
   </div>
@@ -493,14 +496,15 @@ footer a{color:var(--blue)}
       </tbody>
     </table>
   </div>
-  <p>Known as the <strong>"Friendly Games"</strong>, they are run by the Commonwealth Games Federation (now branded Commonwealth Sport) in London. Unique features: the <strong>King's (formerly Queen's) Baton Relay</strong> since 1958, and full integration of para-sport events into the main programme since Manchester 2002. Glasgow hosted a scaled-down 2026 edition with about 10 sports <span class="tag verify">Re-verify</span>, which left out several of India's strongest sports, including hockey, wrestling, shooting and badminton.</p>
+  <p>Known as the <strong>"Friendly Games"</strong>, they are run by the Commonwealth Games Federation (now branded Commonwealth Sport) in London. Unique features: the <strong>King's (formerly Queen's) Baton Relay</strong> since 1958, and full integration of para-sport events into the main programme since Manchester 2002. Glasgow hosted a scaled-down 2026 edition with 10 sports, which left out several of India's strongest sports, including hockey, wrestling, shooting and badminton.</p>
   <div class="panel green-top">
     <h4>India and the Commonwealth Games</h4>
     <ul>
       <li>First appearance: London 1934. First gold: <strong>Milkha Singh</strong>, 440 yards, Cardiff 1958.</li>
       <li>Hosted <strong>Delhi 2010</strong>: best-ever 101 medals (38 gold), 2nd place, but overshadowed by delays and corruption allegations.</li>
       <li>Birmingham 2022: 61 medals (22 gold), 4th.</li>
-      <li><strong>Ahmedabad</strong> was chosen to host the 2030 centenary Games <span class="tag verify">Re-verify</span>.</li>
+      <li><strong>Glasgow 2026:</strong> India finished fourth with 39 medals (13 gold, 17 silver and nine bronze). <a href="https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&amp;NoteId=159409">PIB results</a>.</li>
+      <li>Commonwealth Sport <a href="https://www.commonwealthsport.com/news/4408937/commonwealth-sport-confirms-amdavad-india-as-host-of-the-2030-centenary-games">confirmed Ahmedabad (Amdavad)</a> as the host of the 2030 centenary Games.</li>
     </ul>
   </div>
 </section>
@@ -510,7 +514,7 @@ footer a{color:var(--blue)}
   <p>Asia's largest multi-sport event, and the one with the strongest Indian roots. Indian sports administrator <strong>Guru Dutt Sondhi</strong> proposed it at the 1948 London Olympics; the Asian Games Federation was founded in New Delhi in 1949; and the first Games were held in <strong>New Delhi in March 1951</strong>. The motto, <strong>"Ever Onward"</strong>, came from Jawaharlal Nehru.</p>
   <p>Since 1982 the Games have been run by the <strong>Olympic Council of Asia</strong> (Kuwait City, 45 members). They often have more events than the Olympics, including Asian sports such as kabaddi, wushu and sepaktakraw. Japan led the medal table until 1978; China has led every edition since 1982.</p>
   <div class="note">
-    <p><strong>India:</strong> hosted 1951 and 1982 (when colour TV came to India); 2nd in 1951; best tally 107 medals (28 gold), 4th place at Hangzhou 2022. The 20th edition was held in Aichi-Nagoya, Japan, in 2026. See <a href="18.asian-games-2026-knowledge-handbook.html">the Asian Games handbook</a> for detail.</p>
+    <p><strong>India:</strong> hosted 1951 and 1982 (when colour TV came to India); 2nd in 1951; best tally of 107 medals (28 gold) and fourth at Hangzhou 2022, then fourth again with 85 medals (21 gold) at Aichi-Nagoya 2026. The 20th edition was held in Aichi-Nagoya, Japan, in 2026. See <a href="18.asian-games-2026-knowledge-handbook.html">the Asian Games handbook</a> for detail.</p>
   </div>
 </section>
 
@@ -763,10 +767,14 @@ footer a{color:var(--blue)}
 </main>
 </div>
 
-<footer>
-  <p>Compiled from open sources. Study aid only, not an official publication. Medal counts, future host details and anything marked "Re-verify" should be checked against the IOC, IPC, Commonwealth Sport, OCA and Indian Olympic Association records.</p>
-  <p>Source &amp; contributions: <a href="https://github.com/mohitkushwaha0601/matre">github.com/mohitkushwaha0601/matre</a></p>
-</footer>
 
+<div class="reader-repo-footer">
+  <p class="reader-source-note">Drawn from open sources. This is an independent study guide. Medal counts, future host details and anything marked "Re-verify" should be checked against the IOC, IPC, Commonwealth Sport, OCA and Indian Olympic Association records.</p>
+  <a class="reader-contribute" href="https://github.com/mohitkushwaha0601/matre/issues">Suggest a correction</a>
+  <a class="repo-star" href="https://github.com/mohitkushwaha0601/matre">
+    <span class="repo-star-mark" aria-hidden="true"></span>
+    Star Matre on GitHub <span class="little-star" aria-hidden="true">★</span>
+  </a>
+</div>
 </body>
 </html>

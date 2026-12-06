@@ -237,8 +237,11 @@ footer a{color:var(--blue)}
   body{font-size:10.5pt;background:#fff;color:#000}
 }
 </style>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../theme.css">
 </head>
-<body>
+<body class="matre-reader">
+<div class="matre-tools"><a href="../index.html" aria-label="Matre study library">Matre.</a><button type="button" id="matre-theme" aria-pressed="false" hidden>Dark mode</button></div>
 
 <a class="home-btn" href="../index.html" aria-label="Back to Handbooks homepage" title="Back to Handbooks homepage">
   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
@@ -565,7 +568,13 @@ footer a{color:var(--blue)}
 
 <footer>
   <p>Compiled from general and open-source background knowledge as a hometown-interest study aid, not an official publication or a verified gazetteer entry. Claims tagged <span class="tag verify">Re-verify</span> should be checked against current district records before being relied upon.</p>
-  <p>Source &amp; contributions: <a href="https://github.com/mohitkushwaha0601/matre">github.com/mohitkushwaha0601/matre</a></p>
 </footer>
+<div class="reader-repo-footer">
+  <a class="reader-contribute" href="https://github.com/mohitkushwaha0601/matre/issues">Suggest a correction</a>
+  <a class="repo-star" href="https://github.com/mohitkushwaha0601/matre">
+    <span class="repo-star-mark" aria-hidden="true"></span>
+    Star Matre on GitHub <span class="little-star" aria-hidden="true">★</span>
+  </a>
+</div>
 </body>
 </html>
