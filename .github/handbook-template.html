@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="$description">
+    <title>$title — Matre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Zilla+Slab:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../handbook.css">
+    <link rel="stylesheet" href="../theme.css">
+</head>
+<body class="matre-reader handbook-page">
+    <a class="study-skip" href="#overview">Skip to handbook</a>
+    <div class="matre-tools">
+        <a href="../index.html" aria-label="Matre study library">Matre.</a>
+        <button type="button" id="matre-theme" aria-pressed="false" hidden>Dark mode</button>
+    </div>
+    <header class="hero">
+        <div class="hero-inner">
+            <p class="kicker"><a href="$catalogue_url">$catalogue_label</a> · $region</p>
+            <h1>$title</h1>
+            <p class="hero-sub">$description</p>
+            <p class="handbook-date">Reporting cutoff <time datetime="$date">$date_label</time></p>
+        </div>
+    </header>
+    <div class="shell">
+        <details class="toc-mobile" open>
+            <summary>Contents</summary>
+            <nav class="toc" aria-label="Contents">
+                <h2>Contents</h2>
+                <ol>
+$toc
+                </ol>
+            </nav>
+        </details>
+        <main>
+$main
+        </main>
+    </div>
+    <footer class="reader-repo-footer">
+        <p class="reader-source-note">An independent study guide. Sources are linked in the article.</p>
+        <a class="reader-contribute" href="https://github.com/mohitkushwaha0601/matre/issues">Suggest a correction</a>
+        <a class="repo-star" href="https://github.com/mohitkushwaha0601/matre">
+            <span class="repo-star-mark" aria-hidden="true"></span>
+            Star Matre on GitHub <span class="little-star" aria-hidden="true">★</span>
+        </a>
+    </footer>
+</body>
+</html>
